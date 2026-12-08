@@ -33,6 +33,7 @@ The status of every Epic, Feature and Story in the [work plan](README.md), and e
 | [S02.5.4](e02-template-specifications/f02-5-platform-code-references.md#s0254-describe-the-platform-repository-as-an-outcome) | Story | Describe the platform repository as an outcome | F02.5 | Now | Done | | |
 | [F02.6](e02-template-specifications/README.md#features) | Feature | Template proof | E02 | Later | Not started | | |
 | [F02.7](e02-template-specifications/README.md#features) | Feature | Application rules | E02 | Done | Done | | |
+| [F02.8](e02-template-specifications/README.md#features) | Feature | Refinements from a second application | E02 | Done | Done | | `ai-app-template` pull request #13 and `ai-app-standard` pull request #17, merged 2026-12-08 |
 | [E03](e03-platform-code/README.md) | Epic | Platform code | | | In progress | | |
 | [F03.1](e03-platform-code/f03-1-platform-code-in-the-first-application.md) | Feature | Platform code in the first application | E03 | Done | Done | | Delivered by the first application's rearchitecture, with its module boundaries settled before extraction |
 | [S03.1.1](e03-platform-code/f03-1-platform-code-in-the-first-application.md#s0311-build-the-api-platform-module) | Story | Build the API platform module | F03.1 | Now | Done | | Built in the first application. Rate limiting stayed in the application, and the audit service moved into the platform code, before extraction |
@@ -53,3 +54,4 @@ The status of every Epic, Feature and Story in the [work plan](README.md), and e
 | [F03.4](e03-platform-code/README.md#features) | Feature | Directory lookup | E03 | Later | Not started | | |
 | [F03.5](e03-platform-code/README.md#features) | Feature | External users | E03 | Later | Not started | | Found by F02.5: the packages support internal users only |
 | [F03.6](e03-platform-code/README.md#features) | Feature | Traceability check | E03 | Done | Done | | Released in API package 0.2.0 and workflows 0.3.0; the first application calls it |
+| [F03.7](e03-platform-code/README.md#features) | Feature | Platform releases from a second application | E03 | Done | Done | | `ai-app-platform` pull request #54, merged and released 2026-12-08: `api-v0.9.0`, `web-v0.2.0`, `mock-idp-v0.3.0` and `workflows-v0.5.0`. Followed by #53 (the dependency and image scan fixes), #58 (the Terraform checks skip a pull request that changes no Terraform) and #60 (one release tag at a time) |
