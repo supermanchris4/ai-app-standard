@@ -32,4 +32,4 @@ Long-lived access keys on laptops are a common source of credential leaks. AWS r
 
 ## Decision
 
-A, with developer access limited to development accounts or permission sets. Test and production change only through the pipelines.
+The decision is Option A, with developer access limited to development accounts or permission sets. Test and production change only through the pipelines.

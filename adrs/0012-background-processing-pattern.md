@@ -32,4 +32,4 @@ AWS documents EventBridge Scheduler as the way to schedule ECS tasks. It is more
 
 ## Decision
 
-EventBridge Scheduler scaffolded; the SQS worker and Step Functions documented for applications that need them.
+EventBridge Scheduler is scaffolded. The SQS worker and Step Functions are documented for applications that need them.

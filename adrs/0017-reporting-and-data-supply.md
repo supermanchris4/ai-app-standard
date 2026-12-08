@@ -20,7 +20,7 @@ Data taken out of an application loses the controls the application applies to i
 
 ## Decision
 
-As in the table.
+The decision is each sub-decision's position in the table.
 
 | Need | Where it is built |
 |---|---|

@@ -20,4 +20,4 @@ The template must be usable from wherever application repositories are created. 
 
 ## Decision
 
-Private repositories in a personal GitHub account, with `ai-app-template` marked as a template repository. A repository that later moves to another owner is re-trusted in AWS as part of the move.
+Private repositories in the GitHub account the configuration defaults name ([C-13](../docs/configuration-defaults.md#c-13)), with `ai-app-template` marked as a template repository. A repository that later moves to another owner is re-trusted in AWS as part of the move.

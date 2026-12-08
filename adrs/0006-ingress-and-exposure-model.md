@@ -33,4 +33,4 @@ The exposure model decides which edge services are used, how traffic to the API 
 
 ## Decision
 
-C as the template default, with D documented for applications whose users are all on a private network.
+The decision is Option C as the template default, with Option D documented for applications whose users are all on a private network.

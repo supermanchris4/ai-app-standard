@@ -35,4 +35,4 @@ A secret injected into a container as an environment variable is read only at st
 
 ## Decision
 
-As in the sub-decisions.
+The decision is each sub-decision's position in the table.

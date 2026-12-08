@@ -29,7 +29,7 @@ The answer decides what the template ships for local development: a Docker Compo
 
 ## Decision
 
-A. Native Linux or macOS with a Docker-compatible engine works the same way.
+The decision is Option A. Native Linux or macOS with a Docker-compatible engine works the same way.
 
 ### Working practices for option A
 

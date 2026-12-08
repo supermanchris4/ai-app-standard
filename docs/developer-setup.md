@@ -1,6 +1,6 @@
 # Developer setup
 
-How to set up a Windows workstation to build an application from the `ai-app-template` repository. The setup runs Linux on the workstation through WSL (Windows Subsystem for Linux), with Docker Engine and the language tools installed inside it. Source code is kept in the Linux filesystem. GitHub and AWS are reached without a long-lived credential stored in a file. On native Linux or macOS, skip the WSL steps and install the same tools.
+This guide sets out how to set up a Windows workstation to build an application from the `ai-app-template` repository. The setup runs Linux on the workstation through WSL (Windows Subsystem for Linux), with Docker Engine and the language tools installed inside it. Source code is kept in the Linux filesystem. GitHub and AWS are reached without a long-lived credential stored in a file. On native Linux or macOS, skip the WSL steps and install the same tools.
 
 The reasons for the setup are in [ADR-0011](../adrs/0011-local-development-environment.md) (WSL with Docker Engine) and [ADR-0014](../adrs/0014-developer-access-to-aws.md) (AWS access). How the template runs the application once the workstation is set up is in its `specs/11-local-development.md`.
 
@@ -36,12 +36,20 @@ systemd=true
 
 If you add it, run `wsl --shutdown` in PowerShell and reopen Ubuntu.
 
-Ports published by containers in WSL are reachable from Windows on `localhost`. If a VPN or network security client on the workstation stops WSL reaching the network, create `%USERPROFILE%\.wslconfig` on Windows with only this content, then run `wsl --shutdown` in PowerShell and reopen Ubuntu:
+Ports published by containers in WSL are reachable from Windows on `localhost`. If a VPN or network security client on the workstation stops WSL reaching the network, use Consomme networking, which reaches the internet through a network client that stops WSL's default mode and lets the Windows browser reach services running in WSL. It needs WSL 3.0.1 or later: check with `wsl --version` in PowerShell, and run `wsl --update` if it is older. Set it in `%USERPROFILE%\.wslconfig`:
 
 ```ini
 [wsl2]
-networkingMode=virtioproxy
+networkingMode=consomme
 ```
+
+Then run `wsl --shutdown` in PowerShell and reopen Ubuntu. Earlier WSL versions called this mode `virtioproxy`, and WSL still accepts that name.
+
+To check that Windows reaches WSL, run `python3 -m http.server 8000` in Ubuntu and open `http://localhost:8000` in a Windows browser. It lists the folder the server was started in. Stop the server with Ctrl+C.
+
+**If a port is reported in use but nothing holds it.** Under Consomme, a server can fail to start with an error such as `Port 5173 is already in use` while nothing in WSL or Windows listens on that port. To confirm, run `ss -ltn 'sport = :5173'`, which shows no listener, then `python3 -c "import socket; socket.socket().bind(('127.0.0.1', 5173))"`, which fails with `Address already in use`. The block clears on its own within a few minutes. An application built from the template checks its web interface's port before starting and retries for up to five minutes. To clear the block at once, run `wsl --shutdown` in PowerShell, reopen Ubuntu and start the Docker stack again.
+
+Vite sometimes warns `Port 5173 is in use on a wildcard address, but localhost:5173 is available`. That warning comes from an earlier all-interfaces bind and blocks nothing.
 
 Leave `/etc/resolv.conf` as WSL generates it. A hand-written one breaks name resolution when the workstation moves between networks.
 
@@ -109,6 +117,8 @@ sudo usermod -aG docker "$USER"
 
 Membership of the `docker` group gives root-level control of WSL. That is acceptable for a development environment that holds no real secrets.
 
+Leave Docker's userland proxy on, as it is by default. Under Consomme networking, a connection to `127.0.0.1` leaves WSL and comes back only to a port that something in WSL listens on. The proxy is that listener, so setting `"userland-proxy": false` in `/etc/docker/daemon.json` stops every published port answering.
+
 Check that containers run and that images download:
 
 ```bash
@@ -148,6 +158,8 @@ Install the remaining tools:
 | GitHub CLI | [GitHub CLI for Ubuntu](https://github.com/cli/cli/blob/trunk/docs/install_linux.md), then `gh auth login` | `gh auth status` |
 | Terraform | [HashiCorp's apt repository](https://developer.hashicorp.com/terraform/install) | `terraform version` |
 | Claude Code | [Claude Code setup](https://docs.claude.com/en/docs/claude-code/setup) | `claude --version` |
+
+Also install Go with `sudo apt-get install -y golang-go`, and check it with `go version`. The pre-commit secret scan builds gitleaks with Go. Without Go installed, pre-commit downloads Go through Python, and Python 3.13 and later reject a TLS-inspecting proxy's root certificate when it has no Key Usage extension. Go and apt accept it.
 
 ## 5. Set up Git and GitHub
 
@@ -277,6 +289,15 @@ Once per clone, from the repository root:
 1. `uv sync --directory apps/api`, which installs the Python version `pyproject.toml` requires and creates `apps/api/.venv` with the locked dependencies, including the development tools.
 2. Point VS Code at that environment: open a Python file, run **Python: Select Interpreter** from the command palette, choose **Enter interpreter path…** and give the full path, for example `/home/{user}/src/my-app/apps/api/.venv/bin/python`. A path relative to the repository is not accepted. The selected interpreter is shown by hovering over the `{ }` icon next to **Python** in the status bar, named after the `name` in `pyproject.toml`, for example **my-app-api (3.13.x)**.
 3. Follow the commands in the application's `infra/local/README.md`: copy `.env.example` to `.env`, copy the certificate bundle, start the containers, apply the schema migrations and start the web interface.
+4. If the application has a web interface, install its packages, the browser its end-to-end tests run in, and the operating system packages that browser needs:
+
+   ```bash
+   cd apps/web && nvm use && npm ci
+   npx playwright install chromium
+   sudo env "PATH=$PATH" npx playwright install-deps chromium
+   ```
+
+   The last command asks for your password. `sudo` replaces `PATH`, so `env "PATH=$PATH"` keeps the `npx` that nvm installed. Without these packages the browser cannot start, and the tests fail with an error such as `libnspr4.so: cannot open shared object file`.
 
 After a dependency changes, `uv sync --directory apps/api` updates the same environment; VS Code needs no change.
 

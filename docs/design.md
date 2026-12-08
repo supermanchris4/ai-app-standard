@@ -1,6 +1,6 @@
 # Application template design
 
-The architecture and development practices for applications built with AI coding assistants. Applications have a web interface, an API running in a container and a PostgreSQL database, hosted on AWS, with source code and pipelines in GitHub.
+This document sets out the architecture and development practices for applications built with AI coding assistants. Applications have a web interface, an API running in a container and a PostgreSQL database, hosted on AWS, with source code and pipelines in GitHub.
 
 The design is held in three repositories ([ADR-0001](../adrs/0001-shape-of-the-outcomes.md)):
 

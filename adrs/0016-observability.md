@@ -24,7 +24,7 @@ Without alarms, a failing service goes unnoticed until users report it.
 
 ## Decision
 
-CloudWatch Logs with the configured retention ([C-09](../docs/configuration-defaults.md#c-09)), and:
+The decision is CloudWatch Logs with the configured retention ([C-09](../docs/configuration-defaults.md#c-09)), and:
 
 - Container Insights enabled on the cluster. It is off by default and is needed for the running-task count.
 - Alarms from AWS's recommended set for ECS: running tasks below the desired count, high CPU and memory, load balancer 5xx responses and target response time.

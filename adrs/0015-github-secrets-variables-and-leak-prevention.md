@@ -33,4 +33,4 @@ With OIDC, the pipelines hold no AWS credentials. Most remaining values (role AR
 
 ## Decision
 
-As in the sub-decisions.
+The decision is each sub-decision's position in the table.
