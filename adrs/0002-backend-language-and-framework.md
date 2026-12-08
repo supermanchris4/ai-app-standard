@@ -37,7 +37,7 @@ Code is written and maintained with Claude Code rather than in an editor, so the
 
 ## Decision
 
-A, with an OpenAPI-generated TypeScript client in the web tier, Ruff as linter and formatter, and Pyright in strict mode. One default backend, with a documented deviation path. The Python development tools are sub-decisions a and b.
+The decision is Option A, with an OpenAPI-generated TypeScript client in the web tier, Ruff as linter and formatter, and Pyright in strict mode. There is one default backend and a documented path for deviating from it. The Python development tools are sub-decisions a and b.
 
 ### If the choice depends on the application
 

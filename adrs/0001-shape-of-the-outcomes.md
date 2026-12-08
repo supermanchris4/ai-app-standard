@@ -29,4 +29,4 @@ Each application copies the template and then owns its copy. Anything in it that
 
 ## Decision
 
-D. `ai-app-platform` releases the API platform, the web platform, the mock identity provider, the Terraform modules and the reusable workflows as versioned packages. The template's specifications say what each package provides and what an application still writes.
+The decision is Option D. `ai-app-platform` releases the API platform, the web platform, the mock identity provider, the Terraform modules and the reusable workflows as versioned packages. The template's specifications say what each package provides and what an application still writes.

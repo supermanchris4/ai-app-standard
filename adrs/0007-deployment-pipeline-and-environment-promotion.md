@@ -37,4 +37,4 @@ Practitioner guidance on [OIDC and least-privilege tokens](https://dev.to/indra_
 
 ## Decision
 
-As in the sub-decisions.
+The decision is each sub-decision's position in the table.

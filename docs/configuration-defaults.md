@@ -1,6 +1,6 @@
 # Configuration defaults
 
-Settings the [design](design.md) depends on that vary by owner or account rather than by design. The template reads each one as configuration, so changing a value is a configuration change rather than a redesign. An application that uses a different value records it in its own repository.
+This document lists the settings the [design](design.md) depends on that vary by owner or account rather than by design. The template reads each one as configuration, so changing a value is a configuration change rather than a redesign. An application that uses a different value records it in its own repository.
 
 ## Settings
 
@@ -23,11 +23,12 @@ Settings the [design](design.md) depends on that vary by owner or account rather
 | <a id="c-15"></a>C-15 | Encryption keys and secret rotation | AWS-managed keys; database user secrets rotated every 90 days | KMS key input and rotation schedules |
 | <a id="c-16"></a>C-16 | Staff access to AWS | IAM Identity Center single sign-on | Developer setup guide and AWS CLI profiles |
 | <a id="c-17"></a>C-17 | Business time zone | `Australia/Perth` | `APP_BUSINESS_TIME_ZONE` and the scheduler time zone |
+| <a id="c-18"></a>C-18 | Reporting tool | None. An application that adopts one records it in its own ADR ([ADR-0017](../adrs/0017-reporting-and-data-supply.md), [ADR-0020](../adrs/0020-reporting-tool-access-to-application-data.md)) | Whether the application publishes reporting views and a read-only database role for them |
 
 ## Assumptions
 
 | ID | Assumption | If wrong | How to confirm |
 |---|---|---|---|
 | <a id="a-01"></a>A-01 | Web interfaces have modest load (tens to low hundreds of concurrent users); API load from other systems depends on each application | Changes default sizing | Each application's non-functional requirements |
-| <a id="a-02"></a>A-02 | Some GitHub features on private repositories depend on the plan, including push protection and some environment protection rules | Changes how secret scanning and approvals are provided ([ADR-0007](../adrs/0007-deployment-pipeline-and-environment-promotion.md), [ADR-0015](../adrs/0015-github-secrets-variables-and-leak-prevention.md)) | Checked 2026-11-13 (S01.2.1). On a private repository: GitHub Free has no enforced rulesets, no GitHub Environments, no required reviewers and no secret scanning or push protection; GitHub Pro and Team add protected branches and environments restricted to `main`; required reviewers on a private repository need GitHub Enterprise; secret scanning and push protection need GitHub Secret Protection, bought on Team or Enterprise. A public repository has them all on every plan. The template's `13-delivery-pipeline.md` sets the fallback for each |
+| <a id="a-02"></a>A-02 | Some GitHub features on private repositories depend on the plan, including push protection and some environment protection rules | Changes how secret scanning and approvals are provided ([ADR-0007](../adrs/0007-deployment-pipeline-and-environment-promotion.md), [ADR-0015](../adrs/0015-github-secrets-variables-and-leak-prevention.md)) | Checked 2026-11-13 (S01.2.1). On a private repository: GitHub Free has no enforced rulesets, no GitHub Environments, no required reviewers and no secret scanning or push protection; GitHub Pro and Team add protected branches and environments restricted to `main`; required reviewers on a private repository need GitHub Enterprise; secret scanning and push protection need GitHub Secret Protection, bought on Team or Enterprise. A public repository has them all on every plan. The template's `13-delivery-pipeline.md` sets the control each plan uses |
 | <a id="a-03"></a>A-03 | When a legacy application on another database is modernised, data migration is a separate piece of work rather than a template concern | Adds migration tooling to the template | Each application's target architecture |

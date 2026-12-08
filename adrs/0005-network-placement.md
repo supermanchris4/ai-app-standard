@@ -28,4 +28,4 @@ Where an account already has a network, an application that creates its own dupl
 
 ## Decision
 
-C.
+The decision is Option C.

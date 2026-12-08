@@ -34,4 +34,4 @@ Every deployed environment needs real token validation, with simulated sign-in o
 
 ## Decision
 
-Sub-decisions a to h as in their rows. Sub-decision i has no position adopted yet.
+Sub-decisions a to h are decided as their rows state. Sub-decision i has no position adopted yet.

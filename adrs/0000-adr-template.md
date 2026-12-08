@@ -16,7 +16,7 @@ Copy this file to `NNNN-short-title.md`, taking the next free number, and add th
 
 ## Question
 
-*The question to decide, in one or two sentences.*
+*State the question to decide in one or two sentences.*
 
 ## Why it matters
 
@@ -39,20 +39,20 @@ Copy this file to `NNNN-short-title.md`, taking the next free number, and add th
 
 ## Depends on
 
-*Optional. The configuration defaults, assumptions or other ADRs the decision cannot be settled without.*
+*Optional. List the configuration defaults, assumptions or other ADRs the decision cannot be settled without.*
 
 ## Evidence
 
-*Optional. The sources the options and the decision rest on, with links.*
+*Optional. Give the sources the options and the decision rest on, with links.*
 
 ## Recommendation
 
-*Optional once the ADR is Interim or Decided. The option recommended and why, with a confidence of High, Medium or Low and what would change it.*
+*Optional once the ADR is Interim or Decided. State the option recommended and why in full sentences, such as "The recommendation is Option C.", with a confidence of High, Medium or Low and what would change it.*
 
 ## Decision
 
-*The position adopted, stated as what applications do. Left out while the ADR is Draft or Proposed.*
+*State the position adopted as what applications do, in full sentences such as "The decision is Option C." Leave the section out while the ADR is Draft or Proposed.*
 
 ## Decider
 
-*Optional. The function that decides, and who is consulted. Left out where the owner of the standard decides alone.*
+*Optional. Name the function that decides and who is consulted, in a full sentence such as "The platform team decides with the security team." Leave the section out where the owner of the standard decides alone.*

@@ -1,6 +1,6 @@
 # Architecture decision records
 
-The decisions behind the [AI application standard](../README.md), one architecture decision record (ADR) per decision. The resulting design is in the [design](../docs/design.md). Settings that vary by owner or account are in [configuration-defaults.md](../docs/configuration-defaults.md) and cited by ID (for example [C-02](../docs/configuration-defaults.md#c-02)).
+This folder holds the decisions behind the [AI application standard](../README.md), one architecture decision record (ADR) per decision. The resulting design is in the [design](../docs/design.md). Settings that vary by owner or account are in [configuration-defaults.md](../docs/configuration-defaults.md) and cited by ID (for example [C-02](../docs/configuration-defaults.md#c-02)).
 
 Each ADR is written from the [ADR template](0000-adr-template.md). ADR numbers are never reused.
 
@@ -35,7 +35,7 @@ A decision depends on its sub-decisions, so it is Decided only once each of them
 | [ADR-0005](0005-network-placement.md) | Network placement | Must | Network supplied as inputs, with an optional minimal network from the bootstrap | Decided | 2026-10-29 |
 | [ADR-0006](0006-ingress-and-exposure-model.md) | Ingress and exposure model | Must | CloudFront with AWS WAF and an internal load balancer as a VPC origin | Decided | 2026-10-29 |
 | [ADR-0007](0007-deployment-pipeline-and-environment-promotion.md) | Deployment pipeline and environment promotion | Must | One build deployed to every environment by image digest, with approvals on test and production | Decided | 2026-10-29 |
-| [ADR-0008](0008-repository-home.md) | Repository home | Must | Private repositories in a personal GitHub account | Decided | 2026-10-29 |
+| [ADR-0008](0008-repository-home.md) | Repository home | Must | Private repositories in the GitHub account C-13 names | Decided | 2026-10-29 |
 | [ADR-0009](0009-aws-bootstrap-resources.md) | AWS bootstrap resources | Should | A bootstrap script per account, with a permissions boundary and S3 native state locking | Decided | 2026-10-29 |
 | [ADR-0010](0010-directory-lookups.md) | Directory lookups | Should | Through the API, only where an application needs them | Decided | 2026-10-29 |
 | [ADR-0011](0011-local-development-environment.md) | Local development environment | Should | WSL with Docker Engine | Decided | 2026-10-29 |

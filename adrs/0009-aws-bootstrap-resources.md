@@ -24,4 +24,4 @@ An AWS account can hold only one GitHub OIDC provider, so accounts shared betwee
 
 ## Decision
 
-A bootstrap script per account that creates the OIDC provider (skipped if the account already has one), the Terraform deploy role with a permissions boundary, a read-only plan role and the state bucket with S3 native state locking (`use_lockfile`). It can also create the minimal network in [ADR-0005](0005-network-placement.md). An operator runs it with their own single sign-on credentials rather than credentials passed into a workflow.
+The decision is a bootstrap script per account that creates the OIDC provider (skipped if the account already has one), the Terraform deploy role with a permissions boundary, a read-only plan role and the state bucket with S3 native state locking (`use_lockfile`). It can also create the minimal network in [ADR-0005](0005-network-placement.md). An operator runs it with their own single sign-on credentials rather than credentials passed into a workflow.

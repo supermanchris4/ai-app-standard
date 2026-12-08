@@ -36,7 +36,7 @@ RFC 10017, *OAuth 2.0 for Browser-Based Applications*, a Best Current Practice (
 
 ## Decision
 
-C, with a Tailwind and Radix UI kit, a single API module, a role-gated layout and no business rules in the UI.
+The decision is Option C, with a Tailwind and Radix UI kit, a single API module, a role-gated layout and no business rules in the UI.
 
 ### Moving an existing Next.js application to option C
 

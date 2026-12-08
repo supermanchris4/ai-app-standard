@@ -28,4 +28,4 @@ Without a common approach, each application exposes its API differently, and add
 
 ## Decision
 
-A, built so a gateway can be placed in front later without changing the application: the API validates every token itself rather than relying on a gateway, its contract is published as an OpenAPI document, and each consumer has its own app registration.
+The decision is Option A, built so a gateway can be placed in front later without changing the application: the API validates every token itself rather than relying on a gateway, its contract is published as an OpenAPI document, and each consumer has its own app registration.
