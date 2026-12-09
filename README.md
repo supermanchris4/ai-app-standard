@@ -17,6 +17,28 @@ The standard is implemented by a separate starter repository, `ai-app-template`.
 
 The [work/](work/) folder holds the [work plan](work/README.md) for completing the standard and the template and building the shared platform code, with the status of each item in its [tracker](work/tracker.md). It is not part of the standard.
 
+## Repository settings
+
+The repository's ruleset is kept in [`.github/rulesets`](.github/rulesets), so a change to it is reviewed in a pull request like any other. GitHub does not read the file: once the change is merged, an administrator applies it from `main` (`gh` fills in `{owner}` and `{repo}` from the clone):
+
+```bash
+git switch main && git pull
+gh api repos/{owner}/{repo}/rulesets --jq '.[] | "\(.id) \(.name)"'   # the live rulesets and their IDs
+gh api -X PUT repos/{owner}/{repo}/rulesets/ID --input .github/rulesets/main.json   # change an existing one, by its ID
+gh api -X POST repos/{owner}/{repo}/rulesets --input .github/rulesets/main.json   # create it, the first time
+```
+
+| Ruleset | What it does |
+|---|---|
+| [`main.json`](.github/rulesets/main.json) | Changes reach `main` only by pull request; `main` cannot be deleted or force-pushed. The repository has no pull request checks, so none is required |
+
+The other settings, which have no file, are set by an administrator:
+
+| Setting | Where | Value |
+|---|---|---|
+| Secret scanning and push protection | Settings → Advanced Security | On |
+| Dependabot security updates | Settings → Advanced Security | On |
+
 ## Licence
 
 Apache License 2.0: see [LICENSE](LICENSE).
