@@ -301,6 +301,8 @@ Once per clone, from the repository root:
 
 After a dependency changes, `uv sync --directory apps/api` updates the same environment; VS Code needs no change.
 
+After the application's Playwright version changes, run `npx playwright install chromium` in `apps/web` again. Each Playwright version runs its own build of Chromium, and without it the end-to-end tests fail with `Executable doesn't exist`. If the tests then report a missing library, run the `install-deps` command again too.
+
 ## Check the setup
 
 | Check | Command | Expected |
