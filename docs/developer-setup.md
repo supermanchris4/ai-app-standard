@@ -206,10 +206,23 @@ git config --global credential.https://npm.pkg.github.com.provider generic
 git config --global credential.https://npm.pkg.github.com.allowWindowsAuth false
 ```
 
-Store the token in Windows Credential Manager. When prompted, enter your GitHub user name and paste the token as the password; the prompt may be a Windows dialog:
+Git Credential Manager is a Windows program and can also read Windows Git's own settings: a different provider set there for the host has been seen to win over the one above. Set the same two values there too:
+
+```bash
+"/mnt/c/Program Files/Git/cmd/git.exe" config --global credential.https://npm.pkg.github.com.provider generic
+"/mnt/c/Program Files/Git/cmd/git.exe" config --global credential.https://npm.pkg.github.com.allowWindowsAuth false
+```
+
+Store the token in Windows Credential Manager. When prompted, enter your GitHub user name and paste the token as the password; the prompt may be a Windows dialog. If it instead offers to sign in with a browser or a token, and then fails with `404 (Not Found)`, it is treating the host as GitHub: check the provider in both settings above.
 
 ```bash
 printf 'protocol=https\nhost=npm.pkg.github.com\n\n' | git credential fill | git credential approve
+```
+
+To replace a token, when it expires or is revoked, remove the stored one first and then store the new one with the same command:
+
+```bash
+printf 'protocol=https\nhost=npm.pkg.github.com\n\n' | git credential reject
 ```
 
 Check that it is returned without a prompt. This shows the user name but not the token:
