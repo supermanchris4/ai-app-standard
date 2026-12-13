@@ -53,6 +53,15 @@ Vite sometimes warns `Port 5173 is in use on a wildcard address, but localhost:5
 
 Leave `/etc/resolv.conf` as WSL generates it. A hand-written one breaks name resolution when the workstation moves between networks.
 
+**Opening a browser from WSL.** Some commands sign you in through a web page, such as `npm login` and `gh auth login --web`. WSL has no browser of its own, so they fail with `Set the BROWSER environment variable to your desired browser` unless they are told how to reach the Windows one. `wslview`, from the `wslu` package, opens an address in the Windows default browser. Ubuntu's WSL image usually includes it; install it if `wslview --version` is not found, and set it as the browser in `~/.bashrc`:
+
+```bash
+sudo apt-get install -y wslu
+echo 'export BROWSER=wslview' >> ~/.bashrc
+```
+
+Then open a new terminal. Avoid setting `BROWSER` to `explorer.exe`: it opens the page, but always ends with an error code, which some commands take as a failure.
+
 ## 2. Trust your network's certificate
 
 Skip this step unless your network inspects encrypted traffic. Some networks do, re-signing it with their own root certificate. Windows trusts that certificate but WSL does not, so downloads from inside WSL fail with certificate errors until it is added. `curl -sI https://pypi.org | head -1` in WSL shows whether this applies: a certificate error means it does.
@@ -194,81 +203,21 @@ code .
 
 ## 7. Access the platform packages
 
-The web platform package is in GitHub Packages, whose npm registry needs a classic personal access token even for a public package. Your Git sign-in does not cover it. The local mock identity provider image is in GitHub Container Registry and needs the same token only if the platform's images are private.
+The platform packages install with no credential, so this step needs nothing set up. The API platform installs from a git tag on its public repository, the web platform from the npm registry, and the local mock identity provider's image is public in GitHub Container Registry. An application's README names the versions it uses.
 
-Create a classic personal access token in GitHub with only the `read:packages` scope, and with the shortest expiry you can work with. No other scope is needed.
+The web platform is also published to GitHub Packages, whose npm registry needs a personal access token even for a public package. Applications do not install it from there, so do not create one. If you created one for an earlier version of this guide, remove it:
 
-Have Git Credential Manager hold credentials for the package registry's host. The settings apply to that host only, so they work whether Git's own sign-in to `github.com` goes through Git Credential Manager (step 5) or through the GitHub CLI. `provider generic` makes it store and return the token as given, rather than treating the host as GitHub and starting its own sign-in, and `allowWindowsAuth false` stops it probing the host, which answers 404 and makes it fail:
+1. Delete the `npm.pkg.github.com` lines from `~/.npmrc`, and the `gh_packages_token` function from `~/.bashrc`.
+2. Remove the stored token, and the credential settings for its host:
 
-```bash
-git config --global credential.https://npm.pkg.github.com.helper "/mnt/c/Program\ Files/Git/mingw64/bin/git-credential-manager.exe"
-git config --global credential.https://npm.pkg.github.com.provider generic
-git config --global credential.https://npm.pkg.github.com.allowWindowsAuth false
-```
+   ```bash
+   printf 'protocol=https\nhost=npm.pkg.github.com\n\n' | git credential reject
+   git config --global --remove-section credential.https://npm.pkg.github.com
+   "/mnt/c/Program Files/Git/cmd/git.exe" config --global --remove-section credential.https://npm.pkg.github.com
+   ```
 
-Git Credential Manager is a Windows program and can also read Windows Git's own settings: a different provider set there for the host has been seen to win over the one above. Set the same two values there too:
-
-```bash
-"/mnt/c/Program Files/Git/cmd/git.exe" config --global credential.https://npm.pkg.github.com.provider generic
-"/mnt/c/Program Files/Git/cmd/git.exe" config --global credential.https://npm.pkg.github.com.allowWindowsAuth false
-```
-
-Store the token in Windows Credential Manager. When prompted, enter your GitHub user name and paste the token as the password; the prompt may be a Windows dialog. If it instead offers to sign in with a browser or a token, and then fails with `404 (Not Found)`, it is treating the host as GitHub: check the provider in both settings above.
-
-```bash
-printf 'protocol=https\nhost=npm.pkg.github.com\n\n' | git credential fill | git credential approve
-```
-
-To replace a token, when it expires or is revoked, remove the stored one first and then store the new one with the same command:
-
-```bash
-printf 'protocol=https\nhost=npm.pkg.github.com\n\n' | git credential reject
-```
-
-Check that it is returned without a prompt. This shows the user name but not the token:
-
-```bash
-printf 'protocol=https\nhost=npm.pkg.github.com\n\n' | GIT_TERMINAL_PROMPT=0 git credential fill | grep -v '^password='
-```
-
-Add this function to `~/.bashrc`. It reads the token from Windows Credential Manager when a tool needs it, so the token is never written to a file:
-
-```bash
-gh_packages_token() {
-  printf 'protocol=https\nhost=npm.pkg.github.com\n\n' | git credential fill | sed -n 's/^password=//p'
-}
-```
-
-For npm, create `~/.npmrc` with the platform's scope, which the application's README names. The file holds a reference to an environment variable, not the token:
-
-```ini
-@<platform-scope>:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${GITHUB_PACKAGES_TOKEN}
-```
-
-Set the variable for the command that needs it:
-
-```bash
-GITHUB_PACKAGES_TOKEN=$(gh_packages_token) npm --prefix apps/web ci
-```
-
-If the platform's images are private, have Docker store its sign-in in Windows Credential Manager. Download `docker-credential-wincred-<version>.windows-amd64.exe` from the [Docker credential helpers releases](https://github.com/docker/docker-credential-helpers/releases), install it as `/usr/local/bin/docker-credential-wincred.exe`, and set `~/.docker/config.json` to:
-
-```json
-{ "credsStore": "wincred.exe" }
-```
-
-Then sign in once:
-
-```bash
-gh_packages_token | docker login ghcr.io -u <github-user> --password-stdin
-```
-
-When the token expires, or after you regenerate it, create or copy the new one, remove the stored one so that Git prompts again, then repeat the store step, and the `docker login` step if you used it:
-
-```bash
-printf 'protocol=https\nhost=npm.pkg.github.com\n\n' | git credential reject
-```
+3. Delete the token in GitHub, under Settings, Developer settings, Personal access tokens.
+4. If you signed Docker in to `ghcr.io` with it, run `docker logout ghcr.io`.
 
 ## 8. Access AWS
 
@@ -326,6 +275,7 @@ After the application's Playwright version changes, run `npx playwright install 
 | Node and npm | `node --version && npm view left-pad version` | A version for each, with no certificate error |
 | uv | `uv run --no-project --with idna python -c "import idna"` | No error |
 | Secret scan | `pre-commit run --all-files` in a clone | The gitleaks hook passes |
+| Browser from WSL | `echo $BROWSER && wslview --version` | `wslview`, then a version number |
 | Source location | `pwd` in a clone | A path under `/home`, not `/mnt/c` |
 | AWS | `aws sts get-caller-identity --profile <profile>` | Your single sign-on role in the development account |
 | No AWS keys | `ls ~/.aws/credentials` | No such file |
