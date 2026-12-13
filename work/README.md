@@ -28,7 +28,7 @@ Detail follows distance:
 | Horizon | Work | Detail held |
 |---|---|---|
 | Now | The ADRs, the open checks and the bootstrap network | A Feature file with Stories and Tasks |
-| Next | The template proof, and what follows it | A Feature summary with outline acceptance criteria, in the Epic file |
+| Next | The template proof, the patterns and platform changes raised as GitHub issues, and what follows them | A Feature summary with outline acceptance criteria, in the Epic file; or, where an issue already says what is wanted, a Feature file with a Story for each issue |
 | Later | Everything beyond | One line per Feature, in the Epic file |
 
 IDs are Epic `E01`, Feature `F01.1` and Story `S01.1.1`. The first application keeps its own delivery plan with IDs of the same form; this plan describes that work rather than citing its IDs. Each Story records the decisions it builds on, so it can be rechecked if they change.
