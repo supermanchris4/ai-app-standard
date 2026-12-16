@@ -46,6 +46,7 @@ Every application built from the template needs sign-in, an API platform with se
 | F03.12 Sign-in options | Enabler | Next | [f03-12-sign-in-options.md](f03-12-sign-in-options.md) |
 | F03.13 Migration helpers for a named schema | Enabler | Next | [f03-13-migration-helpers-for-a-named-schema.md](f03-13-migration-helpers-for-a-named-schema.md) |
 | F03.14 Web package without a credential | Enabler | Next | [f03-14-web-package-without-a-credential.md](f03-14-web-package-without-a-credential.md) |
+| F03.15 Further platform releases from a second application | Enabler | Now | The package changes the same application found next, released with the template naming each version: API platform 0.14.0 (`schemas.Version`, a strict whole number for the version a change was made from, and `python -m ai_app_platform.rule_removal`, which checks that tests catch each removed rule) and web platform 0.4.0 (`everyPage`) |
 
 ## Extraction work found in the first application
 
