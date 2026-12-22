@@ -10,7 +10,7 @@ This document lists the settings the [design](design.md) depends on that vary by
 | <a id="c-02"></a>C-02 | Languages, runtimes and the database | Python, Node (LTS) and PostgreSQL, at the supported versions the template pins | `pyproject.toml`, `.nvmrc`, Dockerfile base images and the Terraform database engine version |
 | <a id="c-03"></a>C-03 | AWS regions | `ap-southeast-2` (Sydney) only | The Terraform region variable and its permitted list |
 | <a id="c-04"></a>C-04 | Network | Supplied as inputs; the bootstrap can create a minimal network ([ADR-0005](../adrs/0005-network-placement.md)) | Terraform network inputs |
-| <a id="c-05"></a>C-05 | AWS account model | One account per environment where practical. A single account holding `dev` alone is acceptable to start. | Whether the bootstrap creates the GitHub OIDC provider |
+| <a id="c-05"></a>C-05 | AWS account model | `prod` in an account of its own, apart from `dev` and `test`, and one account per environment where practical. A single account holding `dev` alone is acceptable to start. The pipelines' permissions boundary allows whole services across an account, so in a shared one a `dev` deployment, which needs no release approval, could change `prod`, and one application could read another's data. | Whether the bootstrap creates the GitHub OIDC provider |
 | <a id="c-06"></a>C-06 | Data service | Amazon RDS for PostgreSQL | The Terraform database module |
 | <a id="c-07"></a>C-07 | Resource tagging | `application`, `environment`, `owner`, `managed-by` | Terraform default tags |
 | <a id="c-08"></a>C-08 | Internet exposure | Internet-facing through CloudFront and AWS WAF | The ingress option ([ADR-0006](../adrs/0006-ingress-and-exposure-model.md)) |
