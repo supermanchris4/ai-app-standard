@@ -1,7 +1,10 @@
-# Dependabot proposes version updates as pull requests.
+# Dependabot proposes version updates as pull requests. Each waits 7 days after a release before
+# proposing it, so a malicious or broken release can be withdrawn first; security updates are not delayed.
 version: 2
 updates:
   - package-ecosystem: pre-commit
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
